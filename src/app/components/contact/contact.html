@@ -1,0 +1,62 @@
+<section class="contact" id="contact">
+    <div class="container">
+        <div class="section-header fade-in">
+            <span class="section-label">Get In Touch</span>
+            <h2 class="section-title">Let's <span class="highlight">Connect</span></h2>
+            <p class="section-subtitle">
+                I'm always open to new opportunities and interesting projects. Let's build something amazing together!
+            </p>
+        </div>
+
+        <div class="contact-content">
+            <!-- Contact Cards -->
+            <div class="contact-cards fade-in">
+                @for (method of contactMethods; track method.label; let i = $index) {
+                <a [href]="method.link" class="contact-card" target="_blank" rel="noopener noreferrer"
+                    [style.transition-delay]="(i * 0.1) + 's'">
+                    <div class="contact-icon"
+                        [style.background]="'rgba(' + (method.color === '#ef4444' ? '239,68,68' : method.color === '#22c55e' ? '34,197,94' : '0,119,181') + ', 0.12)'"
+                        [style.color]="method.color">
+                        <i [class]="method.icon"></i>
+                    </div>
+                    <div class="contact-info">
+                        <span class="contact-label">{{ method.label }}</span>
+                        <span class="contact-value">{{ method.value }}</span>
+                    </div>
+                    <i class="fas fa-arrow-right contact-arrow"></i>
+                </a>
+                }
+            </div>
+
+            <!-- Call to Action -->
+            <div class="contact-cta fade-in">
+                <div class="cta-card">
+                    <div class="cta-content">
+                        <h3 class="cta-title">Ready to collaborate?</h3>
+                        <p class="cta-text">
+                            Whether you have a project idea, a question, or just want to say hi — my inbox is always
+                            open.
+                        </p>
+                        <a href="mailto:sravanchenna09@gmail.com" class="cta-button">
+                            <span>Send Me an Email</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </a>
+                    </div>
+
+                    <!-- Social Links -->
+                    <div class="social-links">
+                        <span class="social-label">Find me on</span>
+                        <div class="social-icons">
+                            @for (social of socialLinks; track social.label) {
+                            <a [href]="social.link" class="social-icon" target="_blank" rel="noopener noreferrer"
+                                [attr.aria-label]="social.label">
+                                <i [class]="social.icon"></i>
+                            </a>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,59 @@
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <!-- Logo & Tagline -->
+            <div class="footer-brand">
+                <a href="#" class="footer-logo" (click)="scrollToTop($event)">
+                    <span class="logo-text">Sravan Kumar</span>
+                </a>
+                <p class="footer-tagline">
+                    Building scalable enterprise solutions with Angular & .NET Core
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-links">
+                <h4 class="footer-heading">Quick Links</h4>
+                <ul>
+                    @for (link of quickLinks; track link.label) {
+                    <li>
+                        <a [href]="link.href" (click)="scrollTo(link.href, $event)">{{ link.label }}</a>
+                    </li>
+                    }
+                </ul>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="footer-contact">
+                <h4 class="footer-heading">Contact</h4>
+                <ul>
+                    <li>
+                        <a href="mailto:sravanchenna09@gmail.com">
+                            <i class="fas fa-envelope"></i>
+                            sravanchenna09&#64;gmail.com
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:+918106977296">
+                            <i class="fas fa-phone"></i>
+                            +91 8106977296
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="footer-divider"></div>
+
+        <!-- Bottom -->
+        <div class="footer-bottom">
+            <p class="copyright">
+                &copy; {{ currentYear }} Chenna Sravan Kumar. All rights reserved.
+            </p>
+            <button class="back-to-top" (click)="scrollToTop($event)" aria-label="Back to top">
+                <i class="fas fa-arrow-up"></i>
+            </button>
+        </div>
+    </div>
+</footer>

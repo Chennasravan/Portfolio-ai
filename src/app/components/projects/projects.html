@@ -1,0 +1,57 @@
+<section class="projects" id="projects">
+    <div class="container">
+        <div class="section-header fade-in">
+            <span class="section-label">Portfolio</span>
+            <h2 class="section-title">Featured <span class="highlight">Projects</span></h2>
+            <p class="section-subtitle">
+                Enterprise applications I've built and contributed to
+            </p>
+        </div>
+
+        <div class="projects-grid">
+            @for (project of projects; track project.title; let i = $index) {
+            <div class="project-card fade-in" [style.transition-delay]="(i * 0.15) + 's'" #card
+                (mousemove)="onMouseMove($event, card)" (mouseleave)="onMouseLeave(card)">
+                <!-- Card Top Gradient -->
+                <div class="card-gradient-bar" [style.background]="project.gradient"></div>
+
+                <div class="card-content">
+                    <!-- Header -->
+                    <div class="project-header">
+                        <div class="project-icon" [style.background]="project.gradient">
+                            <i [class]="project.icon"></i>
+                        </div>
+                        <span class="project-status" [class.ongoing]="project.status === 'Ongoing'">
+                            @if (project.status === 'Ongoing') {
+                            <span class="status-dot"></span>
+                            }
+                            {{ project.status }}
+                        </span>
+                    </div>
+
+                    <h3 class="project-title">{{ project.title }}</h3>
+                    <p class="project-subtitle">{{ project.subtitle }}</p>
+                    <p class="project-description">{{ project.description }}</p>
+
+                    <!-- Features -->
+                    <ul class="project-features">
+                        @for (feature of project.features; track feature) {
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>{{ feature }}</span>
+                        </li>
+                        }
+                    </ul>
+
+                    <!-- Tech Stack -->
+                    <div class="project-tech">
+                        @for (tech of project.techStack; track tech) {
+                        <span class="tech-pill">{{ tech }}</span>
+                        }
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+</section>

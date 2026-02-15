@@ -1,0 +1,53 @@
+<section class="education" id="education">
+    <div class="container">
+        <div class="section-header fade-in">
+            <span class="section-label">Learning</span>
+            <h2 class="section-title">My <span class="highlight">Education</span></h2>
+            <p class="section-subtitle">
+                Academic background that built my foundation in technology
+            </p>
+        </div>
+
+        <div class="education-grid">
+            @for (edu of educationList; track edu.institution; let i = $index) {
+            <div class="edu-card fade-in" [style.transition-delay]="(i * 0.15) + 's'">
+                <div class="edu-icon-wrap">
+                    <div class="edu-icon">
+                        <i [class]="edu.icon"></i>
+                    </div>
+                    @if (i < educationList.length - 1) { <div class="edu-connector">
+                </div>
+                }
+            </div>
+
+            <div class="edu-content">
+                <div class="edu-top">
+                    <div>
+                        <h3 class="edu-degree">{{ edu.degree }}</h3>
+                        <p class="edu-field">{{ edu.field }}</p>
+                    </div>
+                    <span class="edu-grade">{{ edu.grade }}</span>
+                </div>
+
+                <div class="edu-meta">
+                    <span class="edu-institution">
+                        <i class="fas fa-university"></i>
+                        {{ edu.institution }}
+                    </span>
+                    <div class="edu-details">
+                        <span class="edu-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            {{ edu.location }}
+                        </span>
+                        <span class="edu-period">
+                            <i class="far fa-calendar-alt"></i>
+                            {{ edu.period }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        }
+    </div>
+    </div>
+</section>

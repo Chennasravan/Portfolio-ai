@@ -1,0 +1,173 @@
+.education {
+    padding: var(--section-padding);
+    position: relative;
+}
+
+.education-grid {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* Card */
+.edu-card {
+    display: flex;
+    gap: 24px;
+    padding-bottom: 32px;
+}
+
+.edu-card:last-child {
+    padding-bottom: 0;
+}
+
+/* Icon */
+.edu-icon-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.edu-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(13, 134, 238, 0.1);
+    border: 2px solid var(--border-accent);
+    color: var(--accent-500);
+    font-size: 1.1rem;
+    z-index: 2;
+    transition: all var(--transition-normal);
+}
+
+.edu-card:hover .edu-icon {
+    background: rgba(13, 134, 238, 0.2);
+    box-shadow: var(--shadow-accent);
+    transform: scale(1.1);
+}
+
+.edu-connector {
+    flex: 1;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--border-accent), var(--border-subtle));
+    margin-top: 8px;
+    min-height: 30px;
+}
+
+/* Content */
+.edu-content {
+    flex: 1;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 24px 28px;
+    transition: all var(--transition-normal);
+}
+
+.edu-card:hover .edu-content {
+    border-color: var(--border-accent);
+    box-shadow: var(--shadow-glow);
+    transform: translateX(6px);
+}
+
+.edu-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 14px;
+    gap: 16px;
+}
+
+.edu-degree {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.edu-field {
+    font-size: 0.88rem;
+    color: var(--accent-400);
+    font-weight: 500;
+}
+
+.edu-grade {
+    padding: 6px 16px;
+    background: rgba(34, 211, 238, 0.08);
+    border: 1px solid rgba(34, 211, 238, 0.2);
+    border-radius: var(--radius-full);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--accent-400);
+    font-family: var(--font-mono);
+    white-space: nowrap;
+}
+
+.edu-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.edu-institution {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+}
+
+.edu-institution i {
+    color: var(--text-tertiary);
+    font-size: 0.8rem;
+    width: 16px;
+}
+
+.edu-details {
+    display: flex;
+    gap: 20px;
+}
+
+.edu-location,
+.edu-period {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    color: var(--text-tertiary);
+}
+
+.edu-location i,
+.edu-period i {
+    font-size: 0.75rem;
+}
+
+@media (max-width: 768px) {
+    .edu-card {
+        gap: 16px;
+    }
+
+    .edu-content {
+        padding: 20px;
+    }
+
+    .edu-top {
+        flex-direction: column;
+    }
+
+    .edu-details {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .edu-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 0.95rem;
+    }
+}

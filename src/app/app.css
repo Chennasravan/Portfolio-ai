@@ -1,0 +1,59 @@
+:host {
+    display: block;
+    position: relative;
+    min-height: 100vh;
+}
+
+.scroll-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: var(--gradient-primary);
+    z-index: 9999;
+    box-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
+    transition: width 0.1s linear;
+}
+
+/* Scroll To Top Button */
+.scroll-top-btn {
+    position: fixed;
+    bottom: 35px;
+    /* Slightly higher/aligned with chatbot center */
+    right: 95px;
+    /* To the left of chatbot (which is at right: 28px + width: 60px ~= 90px edge) */
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(30, 41, 59, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-subtle);
+    color: var(--accent-400);
+    cursor: pointer;
+    z-index: 9990;
+    /* Below chatbot (9999) */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    /* Subtle Bounce on entrance */
+    animation: fadeInUp 0.5s ease-out;
+}
+
+.scroll-top-btn:hover {
+    transform: translateY(-5px);
+    background: var(--bg-tertiary);
+    color: var(--accent-500);
+    box-shadow: 0 8px 20px rgba(13, 134, 238, 0.2);
+    border-color: var(--accent-500);
+}
+
+/* Ensure overlap looks intentional */
+@media (max-width: 768px) {
+    .scroll-top-btn {
+        right: 85px;
+        /* Tighter on mobile */
+        bottom: 30px;
+    }
+}

@@ -1,0 +1,91 @@
+<section class="hero" id="hero">
+    <!-- Animated Grid Background -->
+    <div class="hero-grid"></div>
+    <div class="hero-gradient"></div>
+
+    <!-- Floating Particles -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="hero-content container">
+        <div class="hero-badge">
+            <span class="badge-dot"></span>
+            <span>Available for new opportunities</span>
+        </div>
+
+        <h1 class="hero-title">
+            <span class="greeting">Hi, I'm</span>
+            <span class="name">Chenna Sravan<br>Kumar</span>
+        </h1>
+
+        <div class="hero-role">
+            <span class="role-prefix">&gt;&gt;</span>
+            <span class="role-text">{{ currentRole() }}</span>
+            <span class="cursor-blink">|</span>
+        </div>
+
+        <p class="hero-description">
+            Building enterprise-grade web applications with
+            <span class="tech-highlight">Angular</span>,
+            <span class="tech-highlight">.NET Core</span> &amp;
+            <span class="tech-highlight">REST APIs</span>.
+            2+ years of experience crafting scalable, production-ready solutions.
+        </p>
+
+        <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary"
+                onclick="event.preventDefault(); document.querySelector('#projects').scrollIntoView({behavior: 'smooth'})">
+                <span>View My Work</span>
+                <i class="fas fa-arrow-down"></i>
+            </a>
+            <a href="#contact" class="btn btn-outline"
+                onclick="event.preventDefault(); document.querySelector('#contact').scrollIntoView({behavior: 'smooth'})">
+                <span>Get In Touch</span>
+                <i class="fas fa-paper-plane"></i>
+            </a>
+        </div>
+
+        <!-- Social Links -->
+        <div class="social-links">
+            <a href="https://github.com/sravanchenna" target="_blank" class="social-btn" aria-label="GitHub">
+                <i class="fab fa-github"></i>
+            </a>
+            <a href="https://linkedin.com/in/sravanchenna" target="_blank" class="social-btn" aria-label="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="https://x.com/chenna_sravan1" target="_blank" class="social-btn" aria-label="Twitter">
+                <i class="fab fa-twitter"></i>
+                <!-- Note: FontAwesome might not have X icon in older versions, using Twitter bird for now or 'fa-x-twitter' if v6 available -->
+            </a>
+        </div>
+
+        <div class="hero-stats">
+            <div class="stat-item">
+                <span class="stat-number">2+</span>
+                <span class="stat-label">Years Experience</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <span class="stat-number">5+</span>
+                <span class="stat-label">Enterprise Projects</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <span class="stat-number">15+</span>
+                <span class="stat-label">Technologies Mastered</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <a href="#about" class="scroll-indicator">
+        <span class="scroll-text">Explore</span>
+        <i class="fas fa-chevron-down scroll-arrow"></i>
+    </a>
+</section>

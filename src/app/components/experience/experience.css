@@ -1,0 +1,220 @@
+.experience {
+    padding: var(--section-padding);
+    position: relative;
+}
+
+.timeline {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.timeline-item {
+    display: flex;
+    gap: 32px;
+    padding-bottom: 48px;
+    position: relative;
+}
+
+.timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+/* Timeline Line */
+.timeline-line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.timeline-dot {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-card);
+    border: 2px solid var(--border-subtle);
+    color: var(--text-tertiary);
+    font-size: 0.9rem;
+    z-index: 2;
+    transition: all var(--transition-normal);
+}
+
+.timeline-dot.active {
+    border-color: var(--accent-500);
+    color: var(--accent-500);
+    background: rgba(34, 211, 238, 0.1);
+    box-shadow: 0 0 20px rgba(34, 211, 238, 0.2);
+}
+
+.timeline-item:not(:last-child) .timeline-line::after {
+    content: '';
+    flex: 1;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--border-accent), var(--border-subtle));
+    margin-top: 8px;
+}
+
+/* Card */
+.timeline-card {
+    flex: 1;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    transition: all var(--transition-normal);
+}
+
+.timeline-card:hover {
+    border-color: var(--border-accent);
+    box-shadow: var(--shadow-glow);
+    transform: translateX(8px);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.card-role {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.card-company {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent-400);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.card-period {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.current-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 14px;
+    background: rgba(34, 197, 94, 0.1);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    border-radius: var(--radius-full);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #22c55e;
+}
+
+.current-dot {
+    width: 6px;
+    height: 6px;
+    background: #22c55e;
+    border-radius: 50%;
+    animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 0 4px rgba(34, 197, 94, 0);
+    }
+}
+
+.period-text {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: var(--text-tertiary);
+}
+
+/* Responsibilities */
+.card-responsibilities {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.card-responsibilities li {
+    display: flex;
+    gap: 12px;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+.bullet-icon {
+    color: var(--accent-600);
+    font-size: 0.6rem;
+    margin-top: 7px;
+    flex-shrink: 0;
+}
+
+/* Tech Tags */
+.card-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tech-tag {
+    padding: 6px 14px;
+    background: rgba(13, 134, 238, 0.08);
+    border: 1px solid rgba(13, 134, 238, 0.15);
+    border-radius: var(--radius-full);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--primary-300);
+    font-family: var(--font-mono);
+    transition: all var(--transition-fast);
+}
+
+.tech-tag:hover {
+    background: rgba(13, 134, 238, 0.15);
+    border-color: rgba(13, 134, 238, 0.3);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .timeline-item {
+        gap: 20px;
+    }
+
+    .timeline-card {
+        padding: 24px;
+    }
+
+    .card-header {
+        flex-direction: column;
+    }
+
+    .card-period {
+        align-items: flex-start;
+    }
+
+    .timeline-dot {
+        width: 40px;
+        height: 40px;
+        font-size: 0.8rem;
+    }
+}

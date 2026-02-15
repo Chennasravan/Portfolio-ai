@@ -1,0 +1,62 @@
+<nav class="navbar" [class.scrolled]="isScrolled()" id="navbar">
+    <div class="nav-container">
+        <!-- Logo -->
+        <a href="#" class="nav-logo" (click)="scrollTo('#hero', $event)">
+            <span class="logo-text">Sravan Kumar</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <ul class="nav-links">
+            @for (link of navLinks; track link.label) {
+            <li>
+                <a [href]="link.href" class="nav-link" (click)="scrollTo(link.href, $event)">
+                    {{ link.label }}
+                </a>
+            </li>
+            }
+        </ul>
+
+        <!-- Desktop Action -->
+        <div class="nav-actions">
+            <button class="theme-toggle" (click)="toggleTheme()"
+                [attr.aria-label]="isDarkMode() ? 'Switch to Light Mode' : 'Switch to Dark Mode'">
+                <i class="fas" [class.fa-sun]="isDarkMode()" [class.fa-moon]="!isDarkMode()"></i>
+            </button>
+            <a href="#contact" class="nav-cta" (click)="scrollTo('#contact', $event)">
+                <span>Let's Talk</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <!-- Mobile Hamburger -->
+        <button class="hamburger" [class.active]="isMobileMenuOpen()" (click)="toggleMobileMenu()"
+            aria-label="Toggle menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" [class.open]="isMobileMenuOpen()">
+        <ul class="mobile-nav-links">
+            @for (link of navLinks; track link.label) {
+            <li>
+                <a [href]="link.href" class="mobile-nav-link" (click)="scrollTo(link.href, $event)">
+                    {{ link.label }}
+                </a>
+            </li>
+            }
+        </ul>
+        <div class="mobile-actions">
+            <button class="theme-toggle mobile-theme" (click)="toggleTheme()">
+                <i class="fas" [class.fa-sun]="isDarkMode()" [class.fa-moon]="!isDarkMode()"></i>
+                <span>{{ isDarkMode() ? 'Light Mode' : 'Dark Mode' }}</span>
+            </button>
+            <a href="#contact" class="mobile-cta" (click)="scrollTo('#contact', $event)">
+                <span>Let's Talk</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</nav>

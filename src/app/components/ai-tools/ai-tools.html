@@ -1,0 +1,105 @@
+<section class="ai-tools" id="ai-tools">
+    <div class="container">
+        <div class="section-header fade-in">
+            <span class="section-label">AI & Innovation</span>
+            <h2 class="section-title">Vibe Coding with <span class="highlight">AI Tools</span></h2>
+            <p class="section-subtitle">
+                Leveraging cutting-edge AI assistants to build software 10x faster with human-AI collaboration
+            </p>
+        </div>
+
+        <!-- AI Terminal Demo -->
+        <div class="ai-terminal fade-in">
+            <div class="terminal-header">
+                <div class="terminal-dots">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <span class="terminal-title">
+                    <i class="fas fa-wand-magic-sparkles"></i>
+                    AI Coding Assistant — Live Demo
+                </span>
+                <span class="terminal-badge">
+                    <span class="live-dot"></span>
+                    LIVE
+                </span>
+            </div>
+            <div class="terminal-body">
+                <div class="terminal-line prompt">
+                    <span class="prompt-symbol">❯</span>
+                    <span class="prompt-text">{{ currentPrompt() }}<span class="terminal-cursor">|</span></span>
+                </div>
+                @if (isGenerating()) {
+                <div class="terminal-line generating">
+                    <span class="generating-icon">
+                        <i class="fas fa-spinner fa-spin"></i>
+                    </span>
+                    <span class="generating-text">AI is generating code...</span>
+                </div>
+                }
+                @if (currentResponse()) {
+                <div class="terminal-line response">
+                    <span class="response-text">{{ currentResponse() }}</span>
+                </div>
+                }
+            </div>
+        </div>
+
+        <!-- Tools Grid -->
+        <div class="tools-grid">
+            @for (tool of tools; track tool.name; let i = $index) {
+            <div class="tool-card fade-in" [style.transition-delay]="(i * 0.15) + 's'">
+                <div class="tool-icon-wrap" [style.background]="tool.gradient">
+                    <i [class]="tool.icon"></i>
+                </div>
+                <h3 class="tool-name">{{ tool.name }}</h3>
+                <p class="tool-desc">{{ tool.description }}</p>
+                <div class="tool-use-case">
+                    <span class="use-case-label">How I use it:</span>
+                    <p class="use-case-text">{{ tool.useCase }}</p>
+                </div>
+                <div class="tool-tag">
+                    <i class="fas fa-bolt"></i>
+                    {{ tool.stats }}
+                </div>
+            </div>
+            }
+        </div>
+
+        <!-- Vibe Coding Philosophy -->
+        <div class="vibe-banner fade-in">
+            <div class="vibe-content">
+                <div class="vibe-icon">
+                    <i class="fas fa-wand-magic-sparkles"></i>
+                </div>
+                <div class="vibe-text">
+                    <h3 class="vibe-title">The Vibe Coding Philosophy</h3>
+                    <p class="vibe-desc">
+                        I don't just write code — I <strong>collaborate with AI</strong> to architect, build, and ship
+                        production-ready applications at lightning speed. Vibe coding means being in a creative flow
+                        state,
+                        where AI handles the boilerplate while I focus on <strong>solving real problems</strong>.
+                        The result? <strong>10x productivity</strong> without compromising quality.
+                    </p>
+                </div>
+            </div>
+            <div class="vibe-stats">
+                <div class="vibe-stat">
+                    <span class="vibe-stat-number">10x</span>
+                    <span class="vibe-stat-label">Faster Shipping</span>
+                </div>
+                <div class="vibe-stat-divider"></div>
+                <div class="vibe-stat">
+                    <span class="vibe-stat-number">4+</span>
+                    <span class="vibe-stat-label">AI Tools Daily</span>
+                </div>
+                <div class="vibe-stat-divider"></div>
+                <div class="vibe-stat">
+                    <span class="vibe-stat-number">∞</span>
+                    <span class="vibe-stat-label">Possibilities</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

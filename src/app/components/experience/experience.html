@@ -1,0 +1,64 @@
+<section class="experience" id="experience">
+    <div class="container">
+        <div class="section-header fade-in">
+            <span class="section-label">Career</span>
+            <h2 class="section-title">Work <span class="highlight">Experience</span></h2>
+            <p class="section-subtitle">
+                My professional journey building enterprise-grade applications
+            </p>
+        </div>
+
+        <div class="timeline">
+            @for (exp of experiences; track exp.company; let i = $index) {
+            <div class="timeline-item fade-in" [style.transition-delay]="(i * 0.15) + 's'">
+                <!-- Timeline Line -->
+                <div class="timeline-line">
+                    <div class="timeline-dot" [class.active]="exp.current">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                </div>
+
+                <!-- Content Card -->
+                <div class="timeline-card">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <h3 class="card-role">{{ exp.role }}</h3>
+                            <div class="card-company">
+                                <i class="fas fa-building"></i>
+                                <span>{{ exp.company }}</span>
+                            </div>
+                        </div>
+                        <div class="card-period">
+                            @if (exp.current) {
+                            <span class="current-badge">
+                                <span class="current-dot"></span>
+                                Current
+                            </span>
+                            }
+                            <span class="period-text">
+                                <i class="far fa-calendar-alt"></i>
+                                {{ exp.period }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <ul class="card-responsibilities">
+                        @for (item of exp.description; track item) {
+                        <li>
+                            <span class="bullet-icon"><i class="fas fa-chevron-right"></i></span>
+                            <span>{{ item }}</span>
+                        </li>
+                        }
+                    </ul>
+
+                    <div class="card-tech">
+                        @for (tech of exp.techStack; track tech) {
+                        <span class="tech-tag">{{ tech }}</span>
+                        }
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+</section>

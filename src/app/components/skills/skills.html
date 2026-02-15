@@ -1,0 +1,43 @@
+<section class="skills" id="skills">
+    <div class="container">
+        <div class="section-header fade-in">
+            <span class="section-label">Expertise</span>
+            <h2 class="section-title">Technical <span class="highlight">Skills</span></h2>
+            <p class="section-subtitle">
+                Technologies and tools I work with to build robust applications
+            </p>
+        </div>
+
+        <!-- Skill Constellation -->
+        <div class="skill-network-wrapper fade-in">
+            <app-skill-network></app-skill-network>
+        </div>
+
+        <div class="section-divider">
+            <span class="divider-text">Detailed Breakdown</span>
+        </div>
+
+        <div class="skills-grid">
+            @for (category of categories; track category.title; let i = $index) {
+            <div class="skill-category fade-in" [style.transition-delay]="(i * 0.1) + 's'">
+                <div class="category-header">
+                    <div class="category-icon"
+                        [style.background]="'rgba(' + (category.color === '#a78bfa' ? '167,139,250' : category.color === '#22d3ee' ? '34,211,238' : category.color === '#f59e0b' ? '245,158,11' : category.color === '#22c55e' ? '34,197,94' : category.color === '#ec4899' ? '236,72,153' : '239,68,68') + ', 0.12)'">
+                        <i [class]="category.icon" [style.color]="category.color"></i>
+                    </div>
+                    <h3 class="category-title">{{ category.title }}</h3>
+                </div>
+
+                <div class="skills-list">
+                    @for (skill of category.skills; track skill.name) {
+                    <div class="skill-item">
+                        <i [class]="skill.icon" class="skill-icon"></i>
+                        <span class="skill-name">{{ skill.name }}</span>
+                    </div>
+                    }
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+</section>
